@@ -1,0 +1,58 @@
+services:
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${KUPIDO_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: "${KUPIDO_ENVIRONMENT:-Development}"
+      Jwt__Key: "${JWT_KEY:-}"
+      Jwt__Issuer: "${JWT_ISSUER:-Kupido.Api}"
+      Jwt__Audience: "${JWT_AUDIENCE:-Kupido.Frontend}"
+      Jwt__ExpiryMinutes: "${JWT_EXPIRY_MINUTES:-60}"
+      ConnectionStrings__DefaultConnection: "Host=db;Database=${POSTGRES_DB:-kupido};Username=${POSTGRES_USER:-kupido};Password=${POSTGRES_PASSWORD:-kupido-local-only}"
+      # Demo-Daten (REQ-NF-04): nur mit KUPIDO_SEED_DEMO=true und nie in Production; Passwort nur aus .env.
+      DemoData__Enabled: "${KUPIDO_SEED_DEMO:-false}"
+      DemoData__Password: "${KUPIDO_DEMO_PASSWORD:-}"
+      DemoData__Path: "/app/demo/kupido-demo.json"
+    volumes:
+      - ./demo/kupido-demo.json:/app/demo/kupido-demo.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+
+  db:
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-kupido}"
+      POSTGRES_USER: "${POSTGRES_USER:-kupido}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-kupido-local-only}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  postgres-data:

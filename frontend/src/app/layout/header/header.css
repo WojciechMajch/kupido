@@ -1,0 +1,159 @@
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-content {
+  align-items: center;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr) max-content max-content;
+  min-height: 4.5rem;
+  padding-block: var(--space-3);
+}
+
+.brand {
+  align-items: center;
+  color: var(--color-text);
+  display: inline-flex;
+  font-size: var(--font-xl);
+  font-weight: var(--weight-bold);
+  gap: var(--space-2);
+  justify-self: start;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+  color: white;
+  display: grid;
+  font-size: var(--font-md);
+  height: 2rem;
+  place-items: center;
+  width: 2rem;
+}
+
+.header .create,
+.header .menu-toggle {
+  font-size: var(--font-sm);
+  padding-inline: var(--space-2);
+}
+
+.menu-toggle {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.navigation {
+  display: none;
+  gap: var(--space-1);
+  grid-column: 1 / -1;
+}
+
+.navigation.is-open {
+  display: grid;
+}
+
+.navigation a {
+  align-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-medium);
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  text-decoration: none;
+}
+
+.navigation .nav-action {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--font-sm);
+  font-weight: var(--weight-medium);
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  text-align: start;
+}
+
+.navigation a:hover,
+.navigation .nav-action:hover,
+.navigation .current {
+  background: var(--color-secondary);
+  color: var(--color-accent);
+}
+
+@media (min-width: 60rem) {
+  .header-content {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .header .menu-toggle {
+    display: none;
+  }
+
+  .navigation,
+  .navigation.is-open {
+    display: flex;
+    margin-inline-start: auto;
+  }
+
+  .header .create {
+    padding-inline: var(--space-3);
+  }
+}
+
+.theme-picker { display: flex; align-items: center; gap: .5rem; grid-column: 1 / -1; font-size: var(--font-sm); color: var(--color-muted); }
+.theme-picker select { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: .5rem; min-height: 2.75rem; }
+.header .create { order: 2; white-space: nowrap; }
+@media (max-width: 59.99rem) {
+  .header .create { order: 0; }
+  .theme-picker { grid-row: 2; }
+}
+@media (min-width: 70rem) {
+  .header-content { gap: var(--space-3); }
+  .theme-picker { order: 1; }
+  .theme-label { display: none; }
+}
+@media (min-width: 60rem) and (max-width: 69.99rem) {
+  .header-content { flex-wrap: wrap; }
+  .navigation { order: 3; flex-basis: 100%; justify-content: center; }
+}
+@media (max-width: 380px) {
+ .header .create { font-size: .75rem; }
+ .brand { font-size: 1.15rem; }
+}
+
+/* Ungelesen-Badge bei „Nachrichten“ (REQ-MSG-03) */
+.nav-badge {
+  background: var(--color-primary);
+  border-radius: 999px;
+  color: white;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.25rem;
+  margin-inline-start: 0.375rem;
+  min-width: 1.25rem;
+  padding-inline: 0.375rem;
+  text-align: center;
+  vertical-align: 0.1em;
+}
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
